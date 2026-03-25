@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applications & Checklist Raisa Fokou Chine 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* APPS GRID */
+.apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:36px;}
+.app-card{background:var(--dark2);border:1px solid var(--border-subtle);border-radius:12px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;transition:border-color 0.3s;}
+.app-card:hover{border-color:var(--border);}
+.app-emoji{font-size:1.8rem;flex-shrink:0;margin-top:2px;}
+.app-info{}
+.app-name{font-weight:600;font-size:0.95rem;color:var(--text);margin-bottom:3px;}
+.app-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.5;}
+.app-status{margin-top:8px;}
+.status-done{font-size:0.68rem;color:#2ED573;font-weight:500;}
+.status-urgent{font-size:0.68rem;color:#FF4757;font-weight:500;}
+.status-todo{font-size:0.68rem;color:var(--gold);font-weight:500;}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:0;margin-bottom:36px;}
+.check-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--border-subtle);}
+.check-item:last-child{border-bottom:none;}
+.check-box{width:22px;height:22px;border-radius:6px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+.check-done{background:rgba(46,213,115,0.15);border:1px solid rgba(46,213,115,0.3);color:#2ED573;}
+.check-urgent{background:rgba(255,71,87,0.12);border:1px solid rgba(255,71,87,0.25);color:#FF4757;}
+.check-todo{background:rgba(232,184,75,0.1);border:1px solid rgba(232,184,75,0.2);color:var(--gold);}
+.check-text{}
+.check-title{font-weight:500;font-size:0.9rem;color:var(--text);margin-bottom:2px;}
+.check-detail{font-size:0.8rem;color:var(--text-muted);}
+
+/* WARNING */
+.warning-box{background:rgba(255,71,87,0.06);border:1px solid rgba(255,71,87,0.2);border-left:3px solid #FF4757;border-radius:10px;padding:18px 22px;margin-bottom:24px;}
+.warning-title{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:#FF4757;margin-bottom:8px;font-weight:500;}
+.warning-text{font-size:0.85rem;color:var(--text-muted);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-back">← Retour</a>
+  <div class="nav-title">Applications & Checklist</div>
+  <ul class="nav-pages">
+    <li><a href="RF_Itineraire.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Itinéraire</a></li>
+    <li><a href="RF_Contacts.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1 19.79 19.79 0 0 1 1.62 4.5 2 2 0 0 1 3.59 2.32h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.77-1.77a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Contacts</a></li>
+    <li><a href="RF_Produits.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg> Produits</a></li>
+    <li><a href="RF_Applications.html" class="active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Apps</a></li>
+    <li><a href="RF_Budget.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><line x1="12" y1="6" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="18"/></svg> Budget</a></li>
+    <li><a href="RF_Marches.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Marchés</a></li>
+  </ul>
+</nav>
+<div class="spacer"></div>
+
+<div class="page-header">
+  <div class="page-cat">Préparation technique</div>
+  <h1 class="page-title">Apps & <em>Checklist</em></h1>
+</div>
+
+<div class="content">
+
+  <div class="warning-box">
+    <div class="warning-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> CRITIQUE À faire AVANT d'arriver en Chine</div>
+    <div class="warning-text">En Chine, Google, Instagram, Facebook, TikTok, YouTube et WhatsApp sont <strong>BLOQUÉS</strong>. Sans VPN installé AVANT ton départ, tu ne pourras pas les utiliser. Il sera impossible de télécharger le VPN une fois sur place !</div>
+  </div>
+
+  <!-- APPS ESSENTIELLES -->
+  <div class="sec-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg> Applications essentielles</div>
+  <div class="apps-grid">
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">Alipay</div>
+        <div class="app-desc">Paiements chez tous les fournisseurs. Scanner le QR code du marchand. Lié à ta carte bancaire.</div>
+        <div class="app-status"><span class="status-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Configuré et vérifié</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">WeChat</div>
+        <div class="app-desc">Communication avec guides, fournisseurs et Pauling. L'app #1 en Chine. WeChat Pay en cours d'activation.</div>
+        <div class="app-status"><span class="status-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Compte actif</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">VPN ExpressVPN ou NordVPN</div>
+        <div class="app-desc">OBLIGATOIRE pour accéder à Instagram, TikTok, Facebook, WhatsApp, Google depuis la Chine.</div>
+        <div class="app-status"><span class="status-urgent"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> URGENT Installer avant de partir !</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">eSIM Trip.com</div>
+        <div class="app-desc">Carte SIM virtuelle pour internet en Chine. 100 Go par jour pendant 15 jours. ~37 USD.</div>
+        <div class="app-status"><span class="status-done"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Achetée 37,35 CAD</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">Didi</div>
+        <div class="app-desc">Le Uber chinois. Disponible via l'icône jaune dans Alipay. Paiement automatique via Alipay.</div>
+        <div class="app-status"><span class="status-todo"> À installer avant départ</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">1688</div>
+        <div class="app-desc">Sourcing en ligne avec fournisseurs chinois. Recherche par image. Meilleures prix qu'en marché.</div>
+        <div class="app-status"><span class="status-todo"> À configurer</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">Google Translate</div>
+        <div class="app-desc">Traduction en temps réel. Utilise la caméra pour traduire les textes chinois directement sur les panneaux ou étiquettes.</div>
+        <div class="app-status"><span class="status-todo"> À installer</span></div>
+      </div>
+    </div>
+    <div class="app-card">
+      <div class="app-emoji"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div>
+      <div class="app-info">
+        <div class="app-name">Maps.me</div>
+        <div class="app-desc">Navigation hors ligne. Télécharge les cartes de Guangzhou et Yiwu avant de partir (pas besoin d'internet sur place).</div>
+        <div class="app-status"><span class="status-todo"> À installer + télécharger cartes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMENT UTILISER DIDI -->
+  <div class="sec-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg> Comment utiliser Didi</div>
+  <div class="tip-box">
+    <strong>Mode d'emploi Didi :</strong><br>
+    1. Ouvre Alipay → cherche l'icône jaune Didi<br>
+    2. Tape l'adresse de destination (en chinois ou anglais)<br>
+    3. Tu vois le tarif estimé avant de confirmer<br>
+    4. Une fois confirmé, tu reçois le numéro d'immatriculation du taxi<br>
+    5. Le paiement est débité automatiquement de ton compte Alipay<br><br>
+    <strong><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> Astuce :</strong> Montre l'adresse de ta destination en chinois au chauffeur sur ton téléphone. Les chauffeurs Didi ne parlent généralement pas anglais.
+  </div>
+
+  <!-- CHECKLIST FINALE -->
+  <div class="sec-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Checklist finale avant départ</div>
+
+  <div class="checklist">
+    <div class="check-item">
+      <div class="check-box check-done"></div>
+      <div class="check-text">
+        <div class="check-title">Visa chinois</div>
+        <div class="check-detail">Obtenu et récupéré le 17 mars 2026 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-done"></div>
+      <div class="check-text">
+        <div class="check-title">Billet d'avion</div>
+        <div class="check-detail">China Eastern Airlines MTL → GZ (4 avr) | GZ → MTL (20 avr) E-Ticket #781-9548933830-31</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-done"></div>
+      <div class="check-text">
+        <div class="check-title">Alipay configuré et vérifié</div>
+        <div class="check-detail">Carte bancaire liée Mot de passe 6 chiffres créé Test de réception 5 yuans réussi</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-done"></div>
+      <div class="check-text">
+        <div class="check-title">WeChat actif</div>
+        <div class="check-detail">Pauling Nello ajouté Emmanuel (Emani) à ajouter Mouhaze à ajouter</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-done"></div>
+      <div class="check-text">
+        <div class="check-title">Hôtels réservés (3 périodes)</div>
+        <div class="check-detail">Huanyi Hotel GZ (5-11 avr) Lando Hotel Yiwu (11-14 avr) Huanyi Hotel GZ (14-20 avr)</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-done"></div>
+      <div class="check-text">
+        <div class="check-title">Cash converti</div>
+        <div class="check-detail">~5 000 CAD + USD convertis en agence de change (pas à l'aéroport)</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-urgent">!</div>
+      <div class="check-text">
+        <div class="check-title">VPN installé et ACTIVÉ</div>
+        <div class="check-detail">ExpressVPN (~12 CAD/mois) ou NordVPN (~8 CAD/mois) DOIT être installé et testé AVANT d'arriver en Chine</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-done"></div>
+      <div class="check-text">
+        <div class="check-title">eSIM achetée via Trip.com</div>
+        <div class="check-detail">100 Go / 15 jours Confirmée 37,35 CAD À installer sur le téléphone avant le départ</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-urgent">!</div>
+      <div class="check-text">
+        <div class="check-title">Vol intérieur Guangzhou → Yiwu réservé</div>
+        <div class="check-detail">Date : 11 avril 2026 À réserver sur Trip.com ou Ctrip</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-urgent">!</div>
+      <div class="check-text">
+        <div class="check-title">Adresse transitaire Canada obtenue</div>
+        <div class="check-detail">Contacter Pauling pour recevoir le QR WeChat du transitaire et son adresse d'entrepôt</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-urgent">!</div>
+      <div class="check-text">
+        <div class="check-title">WeChat Pay activé (vérification nom réel)</div>
+        <div class="check-detail">Scanner passeport dans WeChat Pay pour activer Important pour avoir 2 méthodes de paiement</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-todo"></div>
+      <div class="check-text">
+        <div class="check-title">5 000–10 000 yuans chargés sur Alipay</div>
+        <div class="check-detail">Coordonner avec Pauling pour l'envoi ~1 000 yuans ≈ 190 CAD</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-todo"></div>
+      <div class="check-text">
+        <div class="check-title">Didi installé et testé</div>
+        <div class="check-detail">Via l'icône dans Alipay Tester avant le départ</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-todo"></div>
+      <div class="check-text">
+        <div class="check-title">Google Translate + Maps.me installés</div>
+        <div class="check-detail">Maps.me : télécharger les cartes Guangzhou + Yiwu hors ligne avant de partir</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-todo"></div>
+      <div class="check-text">
+        <div class="check-title">Power bank 20 000 mAh acheté</div>
+        <div class="check-detail">Disponible sur Amazon Indispensable pour vlogger et rester connectée toute la journée</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-todo"></div>
+      <div class="check-text">
+        <div class="check-title">Téléphone vidé (stockage libre)</div>
+        <div class="check-detail">Supprimer photos/vidéos inutiles Prévoir espace pour les vidéos du voyage</div>
+      </div>
+    </div>
+    <div class="check-item">
+      <div class="check-box check-todo"></div>
+      <div class="check-text">
+        <div class="check-title">Adaptateur de prise électrique</div>
+        <div class="check-detail">Prises chinoises type A et C À vérifier selon ton pays d'origine</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Plan de voyage <strong>Pauling Nello</strong> Raisa en Chine 2026</p>
+  <p>Raisa Fokou Yemeli Guangzhou + Yiwu, Chine</p>
+</footer>
+
+</body>
+</html>
